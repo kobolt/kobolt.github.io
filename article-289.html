@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+  <head>
+    <link rel="canonical" href="https://kobolt.github.io/article-289.html" />
+    <link rel="stylesheet" media="screen and (min-device-width: 1024px)" href="infocenter.css" type="text/css" />
+    <link rel='stylesheet' media='screen and (max-device-width: 1023px)' href="infocenter-mobile.css" type="text/css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="text-and-data-mining" content="no" />
+    <meta name="description" content="Kjetil's Information Center (Mirror). No text and data mining, DSM-directive 2019/790 article 4(3)" />
+    <title>Technics RS-M10 Capacitor Replacement - Kjetil's Information Center (Mirror)</title>
+  </head>
+  <body>
+    <div class="header">
+      <img class="noborder" src="infocenter_header.png" alt="Kjetil's Information Center: A Blog About My Projects"/>
+    </div>
+    <div class="menu">
+      <b>Index:</b>
+      <p>
+        <a href="index-topic.html">Index By Topic</a><br />
+        <a href="index.html">Index By Date</a><br />
+        <a href="rss.xml">RSS Feed</a><br />
+      </p>
+      <hr />
+      <b>Links:</b>
+      <p>
+        <a href="https://codeberg.org/kobolt">Codeberg</a><br />
+        <a href="https://github.com/kobolt">GitHub</a><br />
+        <a href="https://gitlab.com/kobolt">GitLab</a><br />
+        <a href="https://www.youtube.com/@xetil">YouTube</a><br />
+        <a href="https://kobolt.no">Blog Original</a><br />
+      </p>
+      <hr />
+      <b>Contact:</b>
+      <p>
+        kobolt.anarion (at) gmail.com<br />
+      </p>
+      <hr />
+      <b>Quality assurance:</b>
+      <p>
+        <a href="http://validator.w3.org/check?uri=referer">
+          <img class="noborder"
+            src="valid-xhtml10.png"
+            alt="Valid XHTML 1.0 Strict" />
+        </a>
+        <br />
+        <a href="http://jigsaw.w3.org/css-validator/">
+          <img class="noborder" 
+            src="valid-css.gif"
+            alt="Valid CSS" />
+        </a>
+        <br />
+        <a href="https://validator.w3.org/feed/">
+          <img class="noborder"
+            src="valid-rss-rogers.png"
+            alt="Valid RSS" />
+        </a>
+        <br />
+        <a href="https://notbyai.fyi">
+          <img class="noborder"
+            src="not-by-ai.png"
+            alt="Written By a Human Not By AI" />
+        </a>
+        <br />
+      </p>
+      <hr />
+      <p>
+        Except where otherwise noted, content on this site is licensed under
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+          CC BY-SA 4.0
+          <br />
+          <img class="noborder"
+            src="cc-by-sa.png"
+            alt="Creative Commons Attribution-ShareAlike 4.0 International" />
+        </a>
+        <br />
+        Copyright 2007-2026 Kjetil Erga
+        <br />
+      </p>
+    </div>
+    <div class="content">
+      <h1>Technics RS-M10 Capacitor Replacement</h1>
+      <p>
+        I noticed that my <a href="https://en.wikipedia.org/wiki/Technics_(brand)">Technics</a> RS-M10 cassette deck from 1979 had that nasty green corrosion coming from a capacitor. Also inspecting the board underneath showed a trace that was damaged. Even though only one brand seemed to leak, I replaced all the electrolytic capacitors, since they are close to 50 years old now.<br />
+        <br />
+        Here is a photo of the corrosion:<br />
+      </p>
+      <img class="border" src="images/technics_m10_cap_juice.jpg" alt="Technics RS-M10 Capacitor Juice" />
+      <p>
+        <br />
+        Another photo of the damaged trace:<br />
+      </p>
+      <img class="border" src="images/technics_m10_cap_damage.jpg" alt="Technics RS-M10 Capacitor Damage" />
+      <p>
+        <br />
+        I compiled a complete list of all the electrolytic capacitors using the service manual which can be found online and visual inspection:<br />
+      </p>
+        <div class="box">
+          <pre>
+|------|-------------|--------|------|--------|
+| ID   | Manual Ref. | Farad  | Volt | Color  |
+|------|-------------|--------|------|--------|
+| C1   | ECEA16Z10   |   10uF |  16V | Orange |
+| C2   | ECEA16Z10   |   10uF |  16V | Orange |
+| C7   | ECEA1HS100  |   10uF |  16V | Blue   |
+| C9   | ECEA1CS330  |   33uF |  16V | Blue   |
+| C10  | ECEA1CS330  |   33uF |  16V | Blue   |
+| C11  | ECEA1AS221  |  220uF | 6.3V | Blue   |
+| C12  | ECEA1AS221  |  220uF | 6.3V | Blue   |
+| C13  | ECEA1ES101  |  100uF |  16V | Blue   |
+| C19  | ECEA1HS100  |   10uF |  16V | Blue   |
+| C20  | ECEA1HS100  |   10uF |  16V | Blue   |
+| C25  | ECEA50MR33  | 0.33uF |  50V | Orange |
+| C26  | ECEA50MR33  | 0.33uF |  50V | Orange |
+| C27  | ECEA1AS221  |  220uF |  10V | Blue   |
+| C28  | ECEA1AS221  |  220uF |  10V | Blue   |
+| C29  | ECEA1CS331  |  330uF |  16V | Blue   |
+| C37  | ECEA1HS100  |   10uF |  16V | Blue   |
+| C38  | ECEA1HS100  |   10uF |  16V | Blue   |
+| C39  | ECEA50ZR33  | 0.33uF |  50V | Orange |
+| C40  | ECEA50ZR33  | 0.33uF |  50V | Orange |
+| C43  | ECEA1HS100  |   10uF |  16V | Blue   |
+| C44  | ECEA1HS100  |   10uF |  16V | Blue   |
+| C49  | ECEA1HS100  |   10uF |  16V | Blue   |
+| C50  | ECEA1HS100  |   10uF |  16V | Blue   |
+| C51  | ECEA25Z4R7  |  4.7uF |  25V | Blue   |
+| C52  | ECEA25Z4R7  |  4.7uF |  25V | Blue   |
+| C53  | ECEA50Z3R3  |  3.3uF |  50V | Purple |
+| C54  | ECEA50Z3R3  |  3.3uF |  25V | Purple |
+| C55  | ECEA50ZR1   |  0.1uF |  50V | Purple |
+| C56  | ECEA50ZR1   |  0.1uF |  50V | Purple |
+| C57  | ECEA1HS010  |    1uF |  50V | Blue   |
+| C58  | ECEA1HS010  |    1uF |  50V | Blue   |
+| C59  | ECEA1HS100  |   10uF |  16V | Blue   |
+| C60  | ECEA1HS100  |   10uF |  16V | Blue   |
+| C71  | ECEA50ZR22  | 0.22uF |  50V | Purple |
+| C72  | ECEA50ZR22  | 0.22uF |  50V | Purple |
+| C85  | ECEA1HS100  |   10uF |  16V | Blue   |
+| C86  | ECEA1HS100  |   10uF |  16V | Blue   |
+| C87  | ECEA1AS470  |   47uF |  10V | Blue   |
+| C88  | ECEA1AS470  |   47uF |  10V | Blue   |
+| C301 | ECEA1ES101  |  100uF |  16V | Blue   |
+| C401 | ECEA1ES102  | 1000uF |  25V | Blue   |
+| C402 | ECEA1ES471  |  470uF |  25V | Blue   |
+| C403 | ECEA1ES471  | 1000uF |  16V | Blue   |
+| C404 | ECEA1CS102  | 1000uF |  16V | Blue   |
+| C405 | ECEA1ES470  |   47uF |  25V | Blue   |
+| C406 | ECEA1ES470  |   47uF |  25V | Blue   |
+| C407 | ECEA1HS100  |   10uF |  16V | Blue   |
+| C408 | ECEA25Z4R7  |  4.7uF |  25V | Purple |
+| C409 | ECEA1ES101  |  100uF |  25V | Blue   |
+|------|-------------|--------|------|--------|
+          </pre>
+        </div>
+      <p>
+        <br />
+        All the old electrolytic capacitors removed:<br />
+      </p>
+      <img class="border" src="images/technics_m10_removed_caps.jpg" alt="Technics RS-M10 Removed Capacitors" />
+      <p>
+        <br />
+        I did not have all the correct values, so I ended up using 1uF instead of the very low value 0.1uF, 0.22uF and 0.33uF capacitors. I also did not have any 220uF available so I used 330uF for those instead. Everything worked fine afterwards and I recalibrated the speed and gain of the deck with a 3000 Hz test cassette tape.<br />
+        <br />
+      </p>
+      <i>
+        Topic:
+        <a href="index-topic.html#repair">Repair</a>,
+        by
+        Kjetil
+        @ 
+        13/11-2026, 
+        <a href="article-289.html">Article Link</a>
+      </i>
+      <br />
+    </div>
+  </body>
+</html>
