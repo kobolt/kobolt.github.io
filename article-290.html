@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+  <head>
+    <link rel="canonical" href="https://kobolt.github.io/article-290.html" />
+    <link rel="stylesheet" media="screen and (min-device-width: 1024px)" href="infocenter.css" type="text/css" />
+    <link rel='stylesheet' media='screen and (max-device-width: 1023px)' href="infocenter-mobile.css" type="text/css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="text-and-data-mining" content="no" />
+    <meta name="description" content="Kjetil's Information Center (Mirror). No text and data mining, DSM-directive 2019/790 article 4(3)" />
+    <title>Modern C runtime for CP/M-68K - Kjetil's Information Center (Mirror)</title>
+  </head>
+  <body>
+    <div class="header">
+      <img class="noborder" src="infocenter_header.png" alt="Kjetil's Information Center: A Blog About My Projects"/>
+    </div>
+    <div class="menu">
+      <b>Index:</b>
+      <p>
+        <a href="index-topic.html">Index By Topic</a><br />
+        <a href="index.html">Index By Date</a><br />
+        <a href="rss.xml">RSS Feed</a><br />
+      </p>
+      <hr />
+      <b>Links:</b>
+      <p>
+        <a href="https://codeberg.org/kobolt">Codeberg</a><br />
+        <a href="https://github.com/kobolt">GitHub</a><br />
+        <a href="https://gitlab.com/kobolt">GitLab</a><br />
+        <a href="https://www.youtube.com/@xetil">YouTube</a><br />
+        <a href="https://kobolt.no">Blog Original</a><br />
+      </p>
+      <hr />
+      <b>Contact:</b>
+      <p>
+        kobolt.anarion (at) gmail.com<br />
+      </p>
+      <hr />
+      <b>Quality assurance:</b>
+      <p>
+        <a href="http://validator.w3.org/check?uri=referer">
+          <img class="noborder"
+            src="valid-xhtml10.png"
+            alt="Valid XHTML 1.0 Strict" />
+        </a>
+        <br />
+        <a href="http://jigsaw.w3.org/css-validator/">
+          <img class="noborder" 
+            src="valid-css.gif"
+            alt="Valid CSS" />
+        </a>
+        <br />
+        <a href="https://validator.w3.org/feed/">
+          <img class="noborder"
+            src="valid-rss-rogers.png"
+            alt="Valid RSS" />
+        </a>
+        <br />
+        <a href="https://notbyai.fyi">
+          <img class="noborder"
+            src="not-by-ai.png"
+            alt="Written By a Human Not By AI" />
+        </a>
+        <br />
+      </p>
+      <hr />
+      <p>
+        Except where otherwise noted, content on this site is licensed under
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+          CC BY-SA 4.0
+          <br />
+          <img class="noborder"
+            src="cc-by-sa.png"
+            alt="Creative Commons Attribution-ShareAlike 4.0 International" />
+        </a>
+        <br />
+        Copyright 2007-2026 Kjetil Erga
+        <br />
+      </p>
+    </div>
+    <div class="content">
+      <h1>Modern C runtime for CP/M-68K</h1>
+      <p>
+        In order to get more software running on the CP/M-68K operating system I have put together a modern toolchain using GCC and <a href="https://sourceware.org/newlib/">newlib</a>. Newlib is typically used for embedded systems, but I found it suitable for CP/M as well. The alternative is to use the original C compiler from Digital Research, as I have <a href="article-213.html">tried earlier</a>, but that requires more work since C code needs to be in K&amp;R syntax.<br />
+        <br />
+        To make the basic Motorola 68000 cross compiling toolchain I ended up using the same binutils/GCC/newlib versions as I used with <a href="article-200.html">Renesas</a> in 2022. And the script is also very similar:<br />
+      </p>
+        <div class="box">
+          <pre>
+#!/bin/bash
+set -e
+
+TARGET=&#34;m68k-elf&#34;
+PREFIX=&#34;/opt/gcc-${TARGET}/&#34;
+BUILD_DIR=&#34;build-${TARGET}/&#34;
+
+export PATH=&#34;${PREFIX}bin:$PATH&#34;
+
+# 1) Prepare build directories:
+if [ -d &#34;${BUILD_DIR}&#34; ]; then
+  echo &#34;Old build directory detected, please remove it.&#34;
+  exit 1
+else
+  mkdir -p &#34;${BUILD_DIR}/binutils&#34;
+  mkdir -p &#34;${BUILD_DIR}/gcc&#34;
+  mkdir -p &#34;${BUILD_DIR}/gdb&#34;
+  mkdir -p &#34;${BUILD_DIR}/newlib&#34;
+fi
+
+# 2) Get sources:
+if [ ! -d source ]; then
+  mkdir source
+  cd source
+  wget &#34;https://gnuftp.uib.no/gcc/gcc-12.1.0/gcc-12.1.0.tar.xz&#34;
+  wget &#34;https://gnuftp.uib.no/gdb/gdb-12.1.tar.xz&#34;
+  wget &#34;https://gnuftp.uib.no/binutils/binutils-2.38.tar.xz&#34;
+  wget &#34;ftp://sourceware.org/pub/newlib/newlib-4.1.0.tar.gz&#34;
+  tar -xvJf gcc-12.1.0.tar.xz
+  tar -xvJf gdb-12.1.tar.xz
+  tar -xvJf binutils-2.38.tar.xz
+  tar -xvzf newlib-4.1.0.tar.gz
+  cd ..
+fi
+
+# 3) Build binutils:
+cd &#34;${BUILD_DIR}&#34;
+cd binutils
+../../source/binutils-2.38/configure --target=$TARGET --prefix=$PREFIX --disable-nls --disable-werror
+make -j32
+sudo make install
+cd ..
+
+# 4) Build gcc (step 1):
+cd gcc
+../../source/gcc-12.1.0/configure --target=$TARGET --prefix=$PREFIX --enable-languages=c,c++ --disable-shared --with-newlib --enable-lto --disable-libstdcxx-pch --disable-nls --disable-werror
+make -j32 all-gcc
+sudo make install-gcc
+cd ..
+
+# 5) Build newlib:
+cd newlib
+../../source/newlib-4.1.0/configure --target=$TARGET --prefix=$PREFIX --disable-nls
+make -j32
+sudo make install
+cd ..
+
+# 6) Build gdb:
+cd gdb
+../../source/gdb-12.1/configure --target=$TARGET --prefix=$PREFIX --disable-nls
+make -j32
+sudo make install
+cd ..
+
+# 7) Build gcc (step 2):
+cd gcc
+make -j32
+sudo make install
+          </pre>
+        </div>
+      <p>
+        <br />
+        The newlib stubs and CP/M-68K build support can be downloaded <a href="supplies/cpm68k-newlib-0.1.tar.gz">here</a>. By default the TPA (Transient Program Area) is set to 0x400, which is also the default used by my <a href="article-264.html">cpm68emu</a> emulator. It can be easily changed in the linker file. Another thing to consider is the usleep() function. Since there is no standard CP/M-68K timer API, the sleep is just done with a series of NOPs that busy-waits the CPU. This needs to be tuned if somewhat accurate sleep timing is needed for a particular target platform.<br />
+        <br />
+        The package also contains some test programs that can be run with the cpm68emu emulator, just make sure to setup the minimal initial RAM disk as described in the cpm68emu README file. If setup correctly, the sequence is something like this to test the &#34;Hello World&#34; program:<br />
+      </p>
+        <div class="box">
+          <pre>
+make prog
+make test
+read hello.68k
+hello
+          </pre>
+        </div>
+      <p>
+        <br />
+        During development also I happened to release version 0.3 of cpm68emu, which contains two minor improvements. The first improvement is forcing stdin to be unbuffered and the second improvement is more helpful CPU trace for some addressing modes. It can be downloaded <a href="supplies/cpm68emu-0.3.tar.gz">here</a> or from the public <a href="https://github.com/kobolt/cpm68emu">GitHub</a>, <a href="https://gitlab.com/kobolt/cpm68emu">GitLab</a> or <a href="https://codeberg.org/kobolt/cpm68emu">Codeberg</a> repositories.<br />
+        <br />
+      </p>
+      <i>
+        Topic:
+        <a href="index-topic.html#scripts_and_code">Scripts and Code</a>,
+        by
+        Kjetil
+        @ 
+        18/12-2026, 
+        <a href="article-290.html">Article Link</a>
+      </i>
+      <br />
+    </div>
+  </body>
+</html>
